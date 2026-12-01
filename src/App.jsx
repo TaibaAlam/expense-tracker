@@ -1,12 +1,25 @@
 import { useEffect, useState } from "react"
 import Navbar from "./components/common/Navbar";
-import Dashboard from "./components/Dashboard";
 import { Route, Routes } from "react-router-dom";
 import ExpenseList from "./pages/ExpenseList";
 import { useSelector,useDispatch } from "react-redux";
 import { setData, setTotal } from "./features/Slice";
+import DashboardPage from "./pages/DashboardPage";
 
 function App() {
+    const [theme, setTheme] = useState("light");
+
+    useEffect(() => {
+        document.documentElement.classList.toggle(
+            "dark",
+            theme === "dark"
+        );
+
+    }, [theme]);
+
+    const toggleTheme = () => {
+        setTheme(prev => prev === "light" ? "dark" : "light");
+    };
 
     /*const [data,setData] = useState([]);*/
     const data = useSelector((state) => state.data);
@@ -25,7 +38,6 @@ function App() {
             updatedData.sort((a,b)=> a.Id - b.Id);
             val = val + JSON.parse(localStorage.getItem(key)).amount;
         })
-        console.log("one");
         dispatch(setData(updatedData));
 
         dispatch(setTotal(updatedData));
@@ -44,13 +56,14 @@ function App() {
 
     return (
         <div>
-            <Navbar />
+            <Navbar theme={theme} toggleTheme={toggleTheme}/>
 
             <Routes>
                 <Route
                     path="/"
-                    element={<Dashboard />}
+                    element={<DashboardPage />}
                 />
+                
                 <Route
                     path="/expense-list"
                     element={<ExpenseList /*key={data.Id} data ={data} setData={setData}*//>}

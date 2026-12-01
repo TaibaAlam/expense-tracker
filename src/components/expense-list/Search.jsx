@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react"
 import { IoSearch } from "react-icons/io5";
 import {useSelector, useDispatch} from "react-redux";
-import { setData } from "../features/Slice";
+import { setData } from '../../features/Slice';
 
 function Search(){
 
@@ -44,8 +44,8 @@ function Search(){
     }
 
     return(
-       <div className="w-3/5 relative">
-            <input type="text" placeholder="Search" onChange={(e)=> setName(e.target.value)} className="p-1 pl-3 bg-transparent rounded-lg border border-black/50 outline-none w-full"/>
+       <div className="md:w-9/12 w-[95%] relative mx-auto">
+            <input type="text" placeholder="Search" onChange={(e)=> setName(e.target.value)} className="p-1 pl-3 bg-transparent rounded-lg border border-border-theme/50 outline-none w-full"/>
             <div onClick={HandleSearch} className="absolute right-4 top-2">
                 <IoSearch/>
             </div>

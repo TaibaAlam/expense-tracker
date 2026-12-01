@@ -24,7 +24,7 @@ const TableCard = ({data, Remove}) => {
     }
     return (
         <>
-            <div className="border border-black-40 p-6 rounded-xl flex flex-row">
+            <div className="border border-border-theme/40 p-6 rounded-xl flex flex-row">
                 <div className="w-3/4 space-y-2 flex-col">
                     <div className="text-2xl font-bold">{data.name}</div>
                     <div className="flex md:flex-row md:justify-between flex-col items-baseline-last">
@@ -39,10 +39,10 @@ const TableCard = ({data, Remove}) => {
             </div>
 
             { showModal && (
-                <div className="fixed inset-0 bg-white/50 flex justify-center items-center z-50">
-                    <div className="bg-white py-4 px-4 rounded-xl border border-black space-y-4">
+                <div className="fixed inset-0 bg-background/50 flex justify-center items-center z-50">
+                    <div className="bg-muted md:w-[35%] py-8 px-4 rounded-xl border border-border-theme/30 space-y-4">
                         <p className="font-bold text-3xl text-center text-brand-300">Are you sure?</p>
-                        <p className="text-sm text-gray-700 text-center">Do you really want to delete this expense?</p>
+                        <p className="text-sm text-center">Do you really want to delete this expense?</p>
                         <div className="flex justify-center items-center gap-4">
                             <PrimaryButton text='Yes, Delete' onClick={handleDelete} />
                             <SecondaryButton text='Cancel' onClick={()=> setShowModal(false)} />

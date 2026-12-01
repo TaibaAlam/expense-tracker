@@ -16,3 +16,15 @@ export const categoryOptions = [
   { value: 'Travelling', label: 'Travelling' },
   { value: 'Education', label: 'Education' },
 ];
+
+
+export const category = () => {
+    return [
+        { name: "Food", amount: 0 },
+        { name: "Travelling", amount: 0 },
+        { name: "Entertainment", amount: 0 },
+        { name: "Shopping", amount: 0 },
+        { name: "Education", amount: 0 },
+        { name: "Fashion", amount: 0 }
+    ];
+};
